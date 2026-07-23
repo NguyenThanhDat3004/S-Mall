@@ -308,7 +308,14 @@ body {
     padding: 12px 20px !important;
     display: flex !important;
     align-items: center;
-    transition: background 0.2s;
+    color: #1E293B !important;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.noti-content a:hover {
+    background-color: #F8FAFC;
+    color: #1A7A42 !important;
 }
 
 .noti-empty {

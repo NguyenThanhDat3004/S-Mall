@@ -6,7 +6,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
             rel="stylesheet">
-        <link rel="stylesheet" href="${url}/resources/css/client/header.css">
+        <link rel="stylesheet" href="${url}/resources/css/client/header.css?v=2.0">
         <c:if test="${not empty pageContext.request.userPrincipal}">
             <link rel="stylesheet" href="${url}/resources/css/client/chat-widget.css">
         </c:if>
@@ -75,11 +75,11 @@
                                         </a>
                                         <div class="notification-dropdown" id="profileDropdown">
                                             <div class="noti-content">
-                                                <a href="${url}/profile">
-                                                    <i class="fas fa-user-edit me-2"></i> Xem trang cá nhân
+                                                <a href="${url}/profile" style="color: #1e293b !important; font-weight: 500;">
+                                                    <i class="fas fa-user-edit me-2" style="color: #10B981;"></i> Xem trang cá nhân
                                                 </a>
                                                 <div style="height: 1px; background: #eee; margin: 4px 0;"></div>
-                                                <a href="${url}/logout" style="color: #ef4444 !important;">
+                                                <a href="${url}/logout" style="color: #ef4444 !important; font-weight: 500;">
                                                     <i class="fas fa-sign-out-alt me-2"></i> Đăng xuất
                                                 </a>
                                             </div>
