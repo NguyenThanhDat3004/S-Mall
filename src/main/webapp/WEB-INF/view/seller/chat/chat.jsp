@@ -46,16 +46,16 @@
         .scrollbar-hide::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="bg-slate-50">
+<body class="bg-slate-50 h-screen overflow-hidden">
 
     <!-- Sidebar -->
     <jsp:include page="/WEB-INF/view/seller/layout/sidebar.jsp" />
 
     <!-- Main Content -->
-    <div id="main-content" class="md:pl-64 flex flex-col min-h-screen transition-all duration-300 ease-in-out">
+    <div id="main-content" class="md:pl-64 flex flex-col h-screen overflow-hidden transition-all duration-300 ease-in-out">
 
         <!-- Header -->
-        <header class="sticky top-0 z-10 bg-white/80 backdrop-blur-xl border-b border-slate-200/60 px-8 py-6">
+        <header class="bg-white/80 backdrop-blur-xl border-b border-slate-200/60 px-8 py-4 flex-shrink-0">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <button onclick="toggleSidebar()" class="w-10 h-10 bg-white shadow-sm border border-slate-100 rounded-xl flex items-center justify-center text-slate-400 hover:text-emerald-500 hover:border-emerald-100 transition-all">
@@ -72,18 +72,18 @@
         </header>
 
         <!-- Chat Layout -->
-        <main class="flex-1 flex p-4 gap-4" style="height: calc(100vh - 100px);">
+        <main class="flex-1 flex p-4 gap-4 min-h-0 overflow-hidden">
 
             <!-- Room List -->
-            <div class="w-80 bg-white rounded-2xl border border-slate-100 flex flex-col overflow-hidden shadow-sm">
-                <div class="p-4 border-b border-slate-100">
+            <div class="w-80 bg-white rounded-2xl border border-slate-100 flex flex-col overflow-hidden shadow-sm flex-shrink-0">
+                <div class="p-4 border-b border-slate-100 flex-shrink-0">
                     <div class="relative">
                         <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                         <input type="text" id="sellerSearchInput" placeholder="Tìm khách hàng..."
                                class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-emerald-400 transition-colors">
                     </div>
                 </div>
-                <div class="flex-1 overflow-y-auto scrollbar-hide" id="sellerRoomList">
+                <div class="flex-1 overflow-y-auto scrollbar-hide min-h-0" id="sellerRoomList">
                     <div class="flex items-center justify-center py-12 text-slate-400">
                         <i class="fas fa-spinner fa-spin mr-2"></i> Đang tải...
                     </div>
@@ -91,7 +91,7 @@
             </div>
 
             <!-- Chat Area -->
-            <div class="flex-1 bg-white rounded-2xl border border-slate-100 flex flex-col overflow-hidden shadow-sm">
+            <div class="flex-1 bg-white rounded-2xl border border-slate-100 flex flex-col overflow-hidden shadow-sm min-h-0">
                 <!-- Empty State -->
                 <div class="flex-1 flex items-center justify-center" id="sellerEmptyState">
                     <div class="text-center">
@@ -104,7 +104,7 @@
                 </div>
 
                 <!-- Chat Header (hidden) -->
-                <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3" id="sellerChatHeader" style="display: none;">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3 flex-shrink-0" id="sellerChatHeader" style="display: none;">
                     <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 font-bold" id="sellerPartnerInitial">K</div>
                     <div>
                         <div class="font-bold text-small-navy" id="sellerPartnerName">Khách hàng</div>
@@ -113,15 +113,15 @@
                 </div>
 
                 <!-- Messages (hidden) -->
-                <div class="flex-1 overflow-y-auto p-6 space-y-3 scrollbar-hide" id="sellerChatMessages" style="display: none;"></div>
+                <div class="flex-1 overflow-y-auto p-6 space-y-3 scrollbar-hide min-h-0" id="sellerChatMessages" style="display: none;"></div>
 
                 <!-- Input (hidden) -->
-                <div class="px-6 py-4 border-t border-slate-100 flex items-center gap-3" id="sellerChatInput" style="display: none;">
+                <div class="px-6 py-4 border-t border-slate-100 flex items-center gap-3 flex-shrink-0" id="sellerChatInput" style="display: none;">
                     <input type="text" id="sellerInput" placeholder="Nhập tin nhắn..."
                            class="flex-1 px-5 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm outline-none focus:border-emerald-400 transition-colors"
                            autocomplete="off" maxlength="1000">
                     <button id="sellerSendBtn"
-                            class="w-11 h-11 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-105 transition-transform">
+                            class="w-11 h-11 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-105 transition-transform flex-shrink-0">
                         <i class="fas fa-paper-plane text-sm"></i>
                     </button>
                 </div>
